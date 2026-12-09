@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripasso Verifica STA: Principi Base di Elettronica e Misurare l'Elettricità</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --accent: #f59e0b;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0 0 0.4rem; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 1.05rem; }
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--primary);
+    border-bottom: 3px solid var(--secondary);
+    padding-bottom: 0.4rem;
+    margin: 2.5rem 0 1.5rem;
+    font-size: 1.45rem;
+  }
+  .badge {
+    background: var(--secondary);
+    color: white;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-weight: bold;
+  }
+  .block {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.6rem;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .block h3 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.22rem;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .split { grid-template-columns: 1fr; }
+  }
+  .text-col ul {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+  }
+  .text-col li { margin-bottom: 0.5rem; }
+  .highlight-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--secondary);
+    padding: 0.8rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .warn-box {
+    background: #fef2f2;
+    border-left: 4px solid var(--danger);
+    padding: 0.8rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .anim-box {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 1rem;
+    color: white;
+    text-align: center;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #1e293b;
+    display: block;
+    margin: 0 auto;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  button {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+  button:hover { background: #1d4ed8; }
+  button:active { transform: scale(0.97); }
+  button.btn-warn { background: var(--danger); }
+  button.btn-warn:hover { background: #b91c1c; }
+  button.btn-ok { background: var(--success); }
+  button.btn-ok:hover { background: #15803d; }
+  button.btn-alt { background: #475569; }
+  button.btn-alt:hover { background: #334155; }
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    text-align: left;
+    background: #1e293b;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+  }
+  .slider-group label { display: flex; justify-content: space-between; align-items: center; }
+  input[type="range"] { width: 55%; accent-color: var(--accent); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+  }
+  tr:nth-child(even) { background: #f1f5f9; }
+  .formula {
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1.08rem;
+    color: var(--primary);
+  }
+  .quiz-item {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 0;
+  }
+  .quiz-item:last-child { border-bottom: none; }
+  .answer {
+    display: none;
+    margin-top: 0.6rem;
+    padding: 0.7rem 1rem;
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+  .curiosity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .curiosity-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .curiosity-card h4 { margin: 0 0 0.4rem; color: #b45309; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ripasso Interattivo per la Verifica</h1>
+  <p>01 Principi Base di Elettronica &bull; 02 Misurare l'Elettricità</p>
+</header>
+
+<div class="container">
+
+  <!-- SEZIONE 1: PRINCIPI BASE -->
+  <h2 class="section-title"><span class="badge">FILE 01</span> Principi Base di Elettronica (Testo + Animazioni)</h2>
+
+  <!-- BLOCCO 1.1: ATOMO ED ELETTRONI DI VALENZA -->
+  <div class="block">
+    <h3>1. L'Atomo, gli Elettroni di Valenza e la Corrente</h3>
+    <div class="split">
+      <div class="text-col">
+        <ul>
+          <li><strong>Struttura atomica:</strong> Al centro c'è il <strong>nucleo</strong> con <strong>protoni (+)</strong> e <strong>neutroni (neutri)</strong>. Attorno orbitano gli <strong>elettroni (-)</strong>.</li>
+          <li><strong>Numero atomico:</strong> È il numero di protoni nel nucleo e identifica l'elemento (es. <strong>Rame = 29 protoni</strong> e 29 elettroni in equilibrio).</li>
+          <li><strong>Elettroni di valenza:</strong> Sono gli elettroni sull'orbita più esterna. Essendo lontani dal nucleo, basta poca energia per strapparli e renderli <strong>elettroni liberi</strong>.</li>
+          <li><strong>Effetto catena:</strong> Nei metalli gli elettroni liberi saltano da un atomo all'altro: questo flusso ordinato è la <strong>corrente elettrica</strong>.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Curiosità da verifica:</strong> Nel filo di rame i singoli elettroni avanzano fisicamente di <em>piccole frazioni di centimetro</em> al secondo, ma la spinta a catena si propaga quasi istantaneamente!
+        </div>
+      </div>
+      <div class="anim-box">
+        <canvas id="cvAtom" width="420" height="250"></canvas>
+        <div class="controls">
+          <button onclick="setAtomMode('flow')" class="btn-ok">▶ Avvia Flusso (Rame)</button>
+          <button onclick="setAtomMode('boost')">⚡ Aumenta Spinta</button>
+          <button onclick="setAtomMode('insulator')" class="btn-warn">⛔ Inserisci Isolante</button>
+          <button onclick="setAtomMode('stop')" class="btn-alt">⏸ Ferma</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCCO 1.2: CARICA E LEGGE DI COULOMB -->
+  <div class="block">
+    <h3>2. Carica Elettrica, Legge di Coulomb e Campi Elettrici</h3>
+    <div class="split">
+      <div class="anim-box">
+        <canvas id="cvCoulomb" width="420" height="240"></canvas>
+        <div class="controls">
+          <button onclick="setCoulombMode('attract')" class="btn-ok">➕ / ➖ Cariche Opposte</button>
+          <button onclick="setCoulombMode('repel')" class="btn-warn">➖ / ➖ Cariche Uguali</button>
+          <button onclick="setCoulombMode('field')">🧲 Mostra Campo Elettrico</button>
+        </div>
+      </div>
+      <div class="text-col">
+        <ul>
+          <li><strong>Legge di Coulomb:</strong> Cariche dello <strong>stesso segno si respingono</strong>; cariche di <strong>segno opposto si attraggono</strong>.</li>
+          <li><strong>Distanza e forza:</strong> Più due cariche sono vicine, maggiore è la forza elettrostatica che agisce tra loro.</li>
+          <li><strong>Campo elettrico:</strong> È la forza di spinta o attrazione nello spazio attorno alle cariche: agisce come una <em>"pompa di elettroni"</em> che spinge gli elettroni dal polo negativo verso quello positivo.</li>
+          <li><strong>Conduttori vs Isolanti:</strong> I <strong>conduttori</strong> (rame, argento, oro) hanno molti elettroni liberi; gli <strong>isolanti</strong> (vetro, gomma, plastica, aria) bloccano il passaggio.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCCO 1.3: STATICA VS CORRENTE & POTENZIALE -->
+  <div class="block">
+    <h3>3. Elettricità Statica vs Corrente e Potenziale Elettrico</h3>
+    <div class="split">
+      <div class="text-col">
+        <ul>
+          <li><strong>Elettricità statica:</strong> Accumulo di cariche opposte a riposo separate da un isolante. Se la carica diventa enorme, scarica attraverso l'aria (es. <strong>fulmine</strong> o scarica <strong>ESD</strong>).</li>
+          <li><strong>Corrente elettrica:</strong> Flusso dinamico e continuo che richiede un <strong>circuito chiuso</strong> senza lacune isolanti.</li>
+          <li><strong>Energia potenziale elettrica [Joule - J]:</strong> È l'energia immagazzinata da una carica per la sua posizione nel campo (come una palla in cima a una torre).</li>
+          <li><strong>Potenziale elettrico [Volt - V]:</strong> È l'energia potenziale <em>divisa per la carica</em> (<span class="formula">1 V = 1 J/C</span>). La <strong>tensione</strong> è la differenza di potenziale tra due punti.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Attenzione:</strong> <em>Energia potenziale elettrica</em> (in Joule) e <em>Potenziale elettrico</em> (in Volt) <strong>non</strong> sono la stessa cosa!
+        </div>
+      </div>
+      <div class="anim-box">
+        <canvas id="cvStatic" width="420" height="245"></canvas>
+        <div class="controls">
+          <button onclick="triggerStatic()">⚡ Accumula Carica Statica</button>
+          <button onclick="triggerDischarge()" class="btn-warn">🌩️ Scarica (Fulmine/ESD)</button>
+          <button onclick="resetStatic()" class="btn-alt">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCCO 1.4: CIRCUITO CHIUSO VS CORTOCIRCUITO -->
+  <div class="block">
+    <h3>4. Circuito Funzionante vs Cortocircuito</h3>
+    <div class="split">
+      <div class="anim-box">
+        <canvas id="cvShort" width="420" height="245"></canvas>
+        <div class="controls">
+          <button onclick="setCircuitState('open')" class="btn-alt">🔓 Interruttore Aperto</button>
+          <button onclick="setCircuitState('lamp')" class="btn-ok">💡 Chiudi con Lampadina</button>
+          <button onclick="setCircuitState('short')" class="btn-warn">🔥 Cortocircuito Diretto</button>
+        </div>
+      </div>
+      <div class="text-col">
+        <ul>
+          <li><strong>Circuito aperto:</strong> C'è un'interruzione (aria = isolante): gli elettroni non possono passare (<span class="formula">I = 0</span>).</li>
+          <li><strong>Circuito chiuso con utilizzatore:</strong> Gli elettroni partono dal polo <strong>negativo (-)</strong>, attraversano la lampadina trasformando energia elettrica in luce/calore, e tornano al polo <strong>positivo (+)</strong>.</li>
+          <li><strong>Cortocircuito:</strong> Collegamento diretto tra i due poli della batteria con un filo puro senza alcun utilizzatore a frenare il flusso.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>Pericolo cortocircuito:</strong> L'energia si trasforma istantaneamente in calore enorme, facendo surriscaldare, fondere o incendiare il filo!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEZIONE 2: MISURARE L'ELETTRICITA -->
+  <h2 class="section-title"><span class="badge">FILE 02</span> Misurare l'Elettricità (Analogia Idraulica + Tabelle)</h2>
+
+  <!-- BLOCCO 2.1: ANALOGIA IDRAULICA E LEGGE DI OHM -->
+  <div class="block">
+    <h3>5. Tensione (V), Corrente (I), Resistenza (R) e Legge di Ohm</h3>
+    <div class="split">
+      <div class="text-col">
+        <ul>
+          <li><strong>Corrente (<span class="formula">I</span>) [Ampere - A]:</strong> Quantità di carica (<span class="formula">&Delta;Q</span> in Coulomb) che attraversa la sezione di un filo nell'intervallo di tempo (<span class="formula">&Delta;t</span> in secondi): <span class="formula">I = &Delta;Q / &Delta;t</span>.</li>
+          <li><strong>Tensione (<span class="formula">V</span>) [Volt - V]:</strong> Differenza di potenziale tra due punti. Nell'analogia idraulica è il <strong>dislivello</strong> tra due serbatoi: più è alto, più forte scorre il flusso.</li>
+          <li><strong>Resistenza (<span class="formula">R</span>) [Ohm - &Omega;]:</strong> Tendenza di un materiale a frenare il flusso. È come una <strong>strettoia</strong> nel tubo.</li>
+          <li><strong>Legge di Ohm:</strong> <span class="formula">V = R &middot; I</span> (da cui <span class="formula">I = V / R</span>). Applicando <span class="formula">1 V</span> su <span class="formula">1 &Omega;</span> scorre <span class="formula">1 A</span>.</li>
+        </ul>
+      </div>
+      <div class="anim-box">
+        <canvas id="cvHydro" width="420" height="255"></canvas>
+        <div class="controls">
+          <button onclick="toggleHydro()" id="btnHydro" class="btn-ok">▶ Avvia Flusso</button>
+        </div>
+        <div class="slider-group">
+          <label>Tensione V (Dislivello): <span id="valV">6 V</span>
+            <input type="range" id="slideV" min="1" max="12" value="6" oninput="updateHydro()">
+          </label>
+          <label>Resistenza R (Strettoia): <span id="valR">2 &Omega;</span>
+            <input type="range" id="slideR" min="1" max="6" value="2" oninput="updateHydro()">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCCO 2.2: TABELLA COMPLETA -->
+  <div class="block">
+    <h3>6. Tabella Riassuntiva: Grandezze, Significato, Unità di Misura e Formule</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Grandezza</th>
+          <th>Simbolo</th>
+          <th>Cos'è (in parole semplici)</th>
+          <th>Unità di Misura</th>
+          <th>Formula Principale</th>
+          <th>Formule Inverse / Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Carica elettrica</strong></td>
+          <td><span class="formula">Q</span> (o <span class="formula">&Delta;Q</span>)</td>
+          <td>Proprietà della materia trasportata da elettroni (-) e protoni (+).</td>
+          <td><strong>Coulomb [C]</strong></td>
+          <td><span class="formula">&Delta;Q = I &middot; &Delta;t</span></td>
+          <td>Cariche uguali si respingono, opposte si attraggono.</td>
+        </tr>
+        <tr>
+          <td><strong>Corrente elettrica</strong></td>
+          <td><span class="formula">I</span></td>
+          <td>Quantità di carica (flusso di elettroni) che passa in un filo al secondo.</td>
+          <td><strong>Ampere [A]</strong></td>
+          <td><span class="formula">I = &Delta;Q / &Delta;t</span></td>
+          <td><span class="formula">I = V / R</span> (Legge di Ohm)</td>
+        </tr>
+        <tr>
+          <td><strong>Energia potenziale</strong></td>
+          <td><span class="formula">U</span></td>
+          <td>Energia immagazzinata da una carica per la sua posizione nel campo.</td>
+          <td><strong>Joule [J]</strong></td>
+          <td><span class="formula">U = V &middot; Q</span></td>
+          <td>Analoga all'energia di un oggetto sollevato.</td>
+        </tr>
+        <tr>
+          <td><strong>Tensione (d.d.p.)</strong></td>
+          <td><span class="formula">V</span></td>
+          <td>Differenza di potenziale tra due punti: la "spinta" sulle cariche.</td>
+          <td><strong>Volt [V]</strong> (= J/C)</td>
+          <td><span class="formula">V = R &middot; I</span></td>
+          <td>Prende il nome da Alessandro Volta.</td>
+        </tr>
+        <tr>
+          <td><strong>Resistenza</strong></td>
+          <td><span class="formula">R</span></td>
+          <td>Ostacolo (freno) che un materiale oppone al passaggio della corrente.</td>
+          <td><strong>Ohm [&Omega;]</strong></td>
+          <td><span class="formula">R = V / I</span></td>
+          <td><span class="formula">1 &Omega; = 1 V / 1 A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Potenza elettrica</strong></td>
+          <td><span class="formula">P</span></td>
+          <td>Energia elettrica erogata o assorbita nell'unità di tempo.</td>
+          <td><strong>Watt [W]</strong> (= V&middot;A)</td>
+          <td><span class="formula">P = V &middot; I</span></td>
+          <td><span class="formula">I = P / V</span> &nbsp;|&nbsp; <span class="formula">V = P / I</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Prefissi del Sistema Internazionale più usati negli esercizi</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Prefisso</th>
+          <th>Simbolo</th>
+          <th>Fattore</th>
+          <th>Equivalente</th>
+          <th>Esempio pratico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mega</strong></td><td>M</td><td>10<sup>6</sup></td><td>1.000.000</td><td>2 M&Omega; = 2.000.000 &Omega;</td></tr>
+        <tr><td><strong>chilo</strong></td><td>k</td><td>10<sup>3</sup></td><td>1.000</td><td>4,7 k&Omega; = 4.700 &Omega;</td></tr>
+        <tr><td><strong>milli</strong></td><td>m</td><td>10<sup>-3</sup></td><td>0,001</td><td>250 mA = 0,25 A</td></tr>
+        <tr><td><strong>micro</strong></td><td>&mu;</td><td>10<sup>-6</sup></td><td>0,000001</td><td>50 &mu;A = 0,00005 A</td></tr>
+        <tr><td><strong>nano</strong></td><td>n</td><td>10<sup>-9</sup></td><td>0,000000001</td><td>10 nC = 10 &middot; 10<sup>-9</sup> C</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BLOCCO 2.3: CURIOSITA -->
+  <div class="block">
+    <h3>7. Curiosità e Dettagli delle Slide (Ottimi per fare bella figura)</h3>
+    <div class="curiosity-grid">
+      <div class="curiosity-card">
+        <h4>🐢 Quanto corrono gli elettroni?</h4>
+        <p>Anche se la luce si accende appena premi l'interruttore, i singoli elettroni nel filo di rame avanzano di <strong>piccole frazioni di centimetro</strong> al secondo, urtandosi a catena da un atomo all'altro.</p>
+      </div>
+      <div class="curiosity-card">
+        <h4>⌚ Braccialetti ESD</h4>
+        <p>Per evitare che l'elettricità statica del corpo umano bruci i microchip sensibili, nei laboratori si usano <strong>fascette da polso ESD</strong> che scaricano a terra in sicurezza l'accumulo di cariche.</p>
+      </div>
+      <div class="curiosity-card">
+        <h4>🔋 Perché la pila si scarica?</h4>
+        <p>Proprio come due serbatoi d'acqua collegati finiscono per raggiungere lo stesso livello, mentre una batteria eroga corrente la <strong>differenza di potenziale</strong> tra polo + e - diminuisce fino ad annullarsi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCCO 2.4: MINI QUIZ -->
+  <div class="block">
+    <h3>8. Mini-Quiz di Allenamento (Clicca per verificare)</h3>
+    <div class="quiz-item">
+      <strong>Domanda 1:</strong> Un atomo ha 29 protoni nel nucleo e 29 elettroni. Che elemento è e come si chiamano gli elettroni sull'orbita più esterna?
+      <br><button onclick="toggleAns('a1')" style="margin-top:0.4rem;">Mostra Risposta</button>
+      <div id="a1" class="answer">✅ È il <strong>Rame</strong> (numero atomico 29). Gli elettroni sull'orbita più esterna si chiamano <strong>elettroni di valenza</strong>; quando si staccano diventano <strong>elettroni liberi</strong>.</div>
+    </div>
+    <div class="quiz-item">
+      <strong>Domanda 2:</strong> Se una carica di <span class="formula">30 C</span> attraversa un conduttore in <span class="formula">5 s</span>, quanto vale l'intensità di corrente?
+      <br><button onclick="toggleAns('a2')" style="margin-top:0.4rem;">Mostra Risposta</button>
+      <div id="a2" class="answer">✅ <span class="formula">I = &Delta;Q / &Delta;t = 30 C / 5 s = 6 A</span>.</div>
+    </div>
+    <div class="quiz-item">
+      <strong>Domanda 3:</strong> Su un resistore da <span class="formula">2 k&Omega;</span> scorre una corrente di <span class="formula">5 mA</span>. Quanto vale la tensione ai suoi capi e quanta potenza assorbe?
+      <br><button onclick="toggleAns('a3')" style="margin-top:0.4rem;">Mostra Risposta</button>
+      <div id="a3" class="answer">✅ Prima converti nelle unità base: <span class="formula">R = 2.000 &Omega;</span> e <span class="formula">I = 0,005 A</span>.<br>
+      Tensione: <span class="formula">V = R &middot; I = 2.000 &middot; 0,005 = 10 V</span>.<br>
+      Potenza: <span class="formula">P = V &middot; I = 10 &middot; 0,005 = 0,05 W</span> (oppure <span class="formula">50 mW</span>).</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// --- ANIMAZIONE 1: ATOMI DI RAME ---
+const cvAtom = document.getElementById('cvAtom');
+const ctxA = cvAtom.getContext('2d');
+let atomMode = 'flow';
+let electronsA = [
+  {x: 60, y: 80}, {x: 160, y: 80}, {x: 260, y: 80}, {x: 360, y: 80},
+  {x: 110, y: 165}, {x: 210, y: 165}, {x: 310, y: 165}
+];
+
+function setAtomMode(m) { atomMode = m; }
+
+function drawAtom() {
+  ctxA.clearRect(0, 0, cvAtom.width, cvAtom.height);
+  // Filo di rame
+  ctxA.fillStyle = '#78350f';
+  ctxA.fillRect(20, 45, 380, 160);
+  ctxA.strokeStyle = '#d97706';
+  ctxA.lineWidth = 3;
+  ctxA.strokeRect(20, 45, 380, 160);
+
+  // Barriera isolante se attiva
+  if (atomMode === 'insulator') {
+    ctxA.fillStyle = '#38bdf8';
+    ctxA.fillRect(200, 45, 20, 160);
+    ctxA.fillStyle = '#0f172a';
+    ctxA.font = 'bold 11px sans-serif';
+    ctxA.fillText('ISOLANTE', 182, 36);
+  }
+
+  // Nuclei atomi di rame
+  const nuclei = [{x:70,y:85},{x:165,y:85},{x:260,y:85},{x:355,y:85},{x:70,y:165},{x:165,y:165},{x:260,y:165},{x:355,y:165}];
+  nuclei.forEach(n => {
+    ctxA.beginPath();
+    ctxA.arc(n.x, n.y, 26, 0, Math.PI*2);
+    ctxA.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctxA.lineWidth = 1.5;
+    ctxA.stroke();
+
+    ctxA.beginPath();
+    ctxA.arc(n.x, n.y, 12, 0, Math.PI*2);
+    ctxA.fillStyle = '#ef4444';
+    ctxA.fill();
+    ctxA.fillStyle = 'white';
+    ctxA.font = 'bold 10px sans-serif';
+    ctxA.textAlign = 'center';
+    ctxA.fillText('29+', n.x, n.y + 3);
+  });
+
+  // Elettroni liberi
+  let speed = atomMode === 'flow' ? 1.8 : (atomMode === 'boost' ? 4.2 : 0);
+  electronsA.forEach(e => {
+    if (atomMode === 'insulator') {
+      if (e.x < 190) e.x = Math.min(190, e.x + 1.5);
+      else if (e.x >= 225) e.x = Math.min(390, e.x + 1.5);
+    } else {
+      e.x += speed;
+      if (e.x > 395) e.x = 25;
+    }
+    ctxA.beginPath();
+    ctxA.arc(e.x, e.y, 7, 0, Math.PI*2);
+    ctxA.fillStyle = '#38bdf8';
+    ctxA.fill();
+    ctxA.fillStyle = '#0f172a';
+    ctxA.font = 'bold 11px sans-serif';
+    ctxA.textAlign = 'center';
+    ctxA.fillText('-', e.x, e.y + 4);
+  });
+
+  ctxA.fillStyle = '#f8fafc';
+  ctxA.font = '12px sans-serif';
+  ctxA.textAlign = 'left';
+  let statusTxt = atomMode === 'flow' ? 'Stato: Flusso normale di elettroni liberi' :
+                  atomMode === 'boost' ? 'Stato: Alta tensione -> flusso veloce!' :
+                  atomMode === 'insulator' ? 'Stato: Isolante blocca gli elettroni (I = 0)' : 'Stato: Fermo';
+  ctxA.fillText(statusTxt, 20, 232);
+  requestAnimationFrame(drawAtom);
+}
+drawAtom();
+
+// --- ANIMAZIONE 2: COULOMB ---
+const cvCoulomb = document.getElementById('cvCoulomb');
+const ctxC = cvCoulomb.getContext('2d');
+let coulombMode = 'attract';
+let cDist = 110;
+
+function setCoulombMode(m) {
+  coulombMode = m;
+  cDist = (m === 'attract') ? 130 : 45;
+}
+
+function drawCoulomb() {
+  ctxC.clearRect(0, 0, cvCoulomb.width, cvCoulomb.height);
+  const cx = 210, cy = 115;
+
+  if (coulombMode === 'attract') {
+    if (cDist > 36) cDist -= 0.7;
+    // + a sinistra, - a destra
+    drawCharge(ctxC, cx - cDist, cy, '+', '#ef4444');
+    drawCharge(ctxC, cx + cDist, cy, '-', '#3b82f6');
+    drawArrow(ctxC, cx - cDist + 24, cy, cx - cDist + 55, cy, '#22c55e');
+    drawArrow(ctxC, cx + cDist - 24, cy, cx + cDist - 55, cy, '#22c55e');
+    ctxC.fillStyle = '#86efac';
+    ctxC.font = 'bold 13px sans-serif';
+    ctxC.textAlign = 'center';
+    ctxC.fillText('Cariche OPPOSTE si ATTRAGGONO', cx, 32);
+  } else if (coulombMode === 'repel') {
+    if (cDist < 145) cDist += 0.8;
+    drawCharge(ctxC, cx - cDist, cy, '-', '#3b82f6');
+    drawCharge(ctxC, cx + cDist, cy, '-', '#3b82f6');
+    drawArrow(ctxC, cx - cDist - 24, cy, cx - cDist - 55, cy, '#f87171');
+    drawArrow(ctxC, cx + cDist + 24, cy, cx + cDist + 55, cy, '#f87171');
+    ctxC.fillStyle = '#fca5a5';
+    ctxC.font = 'bold 13px sans-serif';
+    ctxC.textAlign = 'center';
+    ctxC.fillText('Cariche UGUALI si RESPINGONO', cx, 32);
+  } else {
+    // Campo elettrico tra piastre + e -
+    ctxC.fillStyle = '#facc15';
+    ctxC.font = 'bold 13px sans-serif';
+    ctxC.textAlign = 'center';
+    ctxC.fillText('Campo Elettrico: spinge gli elettroni da - verso +', cx, 26);
+    for (let i = 0; i < 5; i++) {
+      let y = 55 + i * 36;
+      drawCharge(ctxC, 65, y, '+', '#ef4444', 13);
+      drawCharge(ctxC, 355, y, '-', '#3b82f6', 13);
+      drawArrow(ctxC, 90, y, 330, y, 'rgba(250,204,21,0.55)');
+    }
+  }
+  requestAnimationFrame(drawCoulomb);
+}
+function drawCharge(ctx, x, y, sign, color, r=18) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.fillStyle = color; ctx.fill();
+  ctx.fillStyle = 'white'; ctx.font = 'bold 16px sans-serif';
+  ctx.textAlign = 'center'; ctx.fillText(sign, x, y + 6);
+}
+function drawArrow(ctx, x1, y1, x2, y2, color) {
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  let ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9*Math.cos(ang - 0.4), y2 - 9*Math.sin(ang - 0.4));
+  ctx.lineTo(x2 - 9*Math.cos(ang + 0.4), y2 - 9*Math.sin(ang + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+drawCoulomb();
+
+// --- ANIMAZIONE 3: ELETTRICITA STATICA ---
+const cvStatic = document.getElementById('cvStatic');
+const ctxS = cvStatic.getContext('2d');
+let staticCount = 2;
+let sparkTimer = 0;
+
+function triggerStatic() { if (staticCount < 7) staticCount++; sparkTimer = 0; }
+function triggerDischarge() { if (staticCount > 0) { sparkTimer = 25; staticCount = 0; } }
+function resetStatic() { staticCount = 2; sparkTimer = 0; }
+
+function drawStatic() {
+  ctxS.clearRect(0, 0, cvStatic.width, cvStatic.height);
+  // Isolante centrale (Aria)
+  ctxS.fillStyle = '#334155';
+  ctxS.fillRect(60, 95, 300, 50);
+  ctxS.fillStyle = '#94a3b8';
+  ctxS.font = 'bold 12px sans-serif';
+  ctxS.textAlign = 'center';
+  ctxS.fillText('ISOLANTE (es. Aria)', 210, 124);
+
+  for (let i = 0; i < staticCount; i++) {
+    let x = 90 + i * 40;
+    drawCharge(ctxS, x, 65, '-', '#3b82f6', 13);
+    drawCharge(ctxS, x, 175, '+', '#ef4444', 13);
+  }
+
+  if (sparkTimer > 0) {
+    sparkTimer--;
+    ctxS.strokeStyle = '#fde047';
+    ctxS.lineWidth = 4;
+    ctxS.beginPath();
+    ctxS.moveTo(210, 65); ctxS.lineTo(195, 105); ctxS.lineTo(225, 135); ctxS.lineTo(210, 175);
+    ctxS.stroke();
+    ctxS.fillStyle = '#fde047';
+    ctxS.font = 'bold 14px sans-serif';
+    ctxS.fillText('⚡ SCARICA ELETTROSTATICA (Equilibrio raggiungo!)', 210, 222);
+  } else {
+    ctxS.fillStyle = '#e2e8f0';
+    ctxS.font = '12px sans-serif';
+    ctxS.fillText('Cariche accumulate: ' + staticCount + ' (Premi "Accumula" poi "Scarica")', 210, 222);
+  }
+  requestAnimationFrame(drawStatic);
+}
+drawStatic();
+
+// --- ANIMAZIONE 4: CIRCUITO VS CORTOCIRCUITO ---
+const cvShort = document.getElementById('cvShort');
+const ctxSh = cvShort.getContext('2d');
+let cState = 'open';
+let dotPos = 0;
+
+function setCircuitState(s) { cState = s; }
+
+function drawShort() {
+  ctxSh.clearRect(0, 0, cvShort.width, cvShort.height);
+  // Filo circuito
+  ctxSh.strokeStyle = cState === 'short' ? '#ef4444' : '#94a3b8';
+  ctxSh.lineWidth = cState === 'short' ? 5 : 3;
+  ctxSh.strokeRect(80, 45, 260, 155);
+
+  // Batteria a sinistra
+  ctxSh.fillStyle = '#1e293b';
+  ctxSh.fillRect(65, 95, 30, 55);
+  ctxSh.strokeStyle = '#ef4444'; ctxSh.lineWidth = 4;
+  ctxSh.beginPath(); ctxSh.moveTo(65, 105); ctxSh.lineTo(95, 105); ctxSh.stroke();
+  ctxSh.strokeStyle = '#3b82f6'; ctxSh.lineWidth = 4;
+  ctxSh.beginPath(); ctxSh.moveTo(72, 138); ctxSh.lineTo(88, 138); ctxSh.stroke();
+  ctxSh.fillStyle = '#ef4444'; ctxSh.font = 'bold 14px sans-serif'; ctxSh.fillText('+', 52, 110);
+  ctxSh.fillStyle = '#3b82f6'; ctxSh.fillText('-', 52, 143);
+
+  // Interruttore in alto
+  ctxSh.fillStyle = '#1e293b';
+  ctxSh.fillRect(180, 35, 60, 20);
+  ctxSh.strokeStyle = '#f8fafc'; ctxSh.lineWidth = 3;
+  ctxSh.beginPath();
+  ctxSh.moveTo(185, 45);
+  if (cState === 'open') ctxSh.lineTo(230, 22);
+  else ctxSh.lineTo(235, 45);
+  ctxSh.stroke();
+
+  // Lampadina a destra (tranne in cortocircuito)
+  if (cState !== 'short') {
+    ctxSh.beginPath(); ctxSh.arc(340, 122, 22, 0, Math.PI*2);
+    ctxSh.fillStyle = cState === 'lamp' ? '#facc15' : '#334155';
+    ctxSh.fill();
+    ctxSh.strokeStyle = '#f8fafc'; ctxSh.lineWidth = 2; ctxSh.stroke();
+  } else {
+    ctxSh.fillStyle = '#fca5a5';
+    ctxSh.font = 'bold 12px sans-serif';
+    ctxSh.textAlign = 'center';
+    ctxSh.fillText('🔥 SURRISCALDAMENTO! R = 0', 210, 125);
+  }
+
+  // Elettroni in movimento se chiuso
+  if (cState !== 'open') {
+    dotPos = (dotPos + (cState === 'short' ? 5 : 2)) % 830;
+    for (let i = 0; i < 8; i++) {
+      let p = (dotPos + i * 103) % 830;
+      let pt = getRectPoint(p, 80, 45, 260, 155);
+      ctxSh.beginPath(); ctxSh.arc(pt.x, pt.y, 5, 0, Math.PI*2);
+      ctxSh.fillStyle = '#38bdf8'; ctxSh.fill();
+    }
+  }
+
+  ctxSh.fillStyle = '#f8fafc'; ctxSh.font = '12px sans-serif'; ctxSh.textAlign = 'center';
+  let msg = cState === 'open' ? 'Circuito APERTO: nessuna corrente (I = 0)' :
+            cState === 'lamp' ? 'Circuito CHIUSO: la lampadina trasforma energia in luce!' :
+            'CORTOCIRCUITO: filo diretto senza carico -> pericolo incendio!';
+  ctxSh.fillText(msg, 210, 226);
+  requestAnimationFrame(drawShort);
+}
+function getRectPoint(d, x, y, w, h) {
+  if (d < w) return {x: x + d, y: y};
+  d -= w;
+  if (d < h) return {x: x + w, y: y + d};
+  d -= h;
+  if (d < w) return {x: x + w - d, y: y + h};
+  d -= w;
+  return {x: x, y: y + h - d};
+}
+drawShort();
+
+// --- ANIMAZIONE 5: ANALOGIA IDRAULICA ---
+const cvHydro = document.getElementById('cvHydro');
+const ctxH = cvHydro.getContext('2d');
+let hydroRun = false;
+let hydroOffset = 0;
+
+function toggleHydro() {
+  hydroRun = !hydroRun;
+  document.getElementById('btnHydro').innerText = hydroRun ? '⏸ Pausa Flusso' : '▶ Avvia Flusso';
+}
+function updateHydro() {
+  document.getElementById('valV').innerText = document.getElementById('slideV').value + ' V';
+  document.getElementById('valR').innerText = document.getElementById('slideR').value + ' Ω';
+}
+
+function drawHydro() {
+  ctxH.clearRect(0, 0, cvHydro.width, cvHydro.height);
+  const V = parseFloat(document.getElementById('slideV').value);
+  const R = parseFloat(document.getElementById('slideR').value);
+  const I = (V / R).toFixed(2);
+  const P = (V * (V / R)).toFixed(1);
+
+  const waterH = 30 + V * 9.5; // altezza acqua serbatoio A
+  const pipeH = 38 - R * 4.5;  // larghezza tubo (strettoia)
+
+  // Serbatoio A
+  ctxH.strokeStyle = '#94a3b8'; ctxH.lineWidth = 2;
+  ctxH.strokeRect(40, 35, 70, 155);
+  ctxH.fillStyle = '#38bdf8';
+  ctxH.fillRect(41, 189 - waterH, 68, waterH);
+  ctxH.fillStyle = '#f8fafc'; ctxH.font = 'bold 11px sans-serif'; ctxH.textAlign = 'center';
+  ctxH.fillText('A (+)', 75, 26);
+
+  // Serbatoio B
+  ctxH.strokeRect(310, 35, 70, 155);
+  ctxH.fillStyle = '#38bdf8';
+  ctxH.fillRect(311, 165, 68, 24);
+  ctxH.fillStyle = '#f8fafc';
+  ctxH.fillText('B (-)', 345, 26);
+
+  // Tubo con strettoia
+  const py = 175 - pipeH / 2;
+  ctxH.fillStyle = '#0284c7';
+  ctxH.fillRect(110, py, 200, pipeH);
+  ctxH.strokeStyle = '#94a3b8';
+  ctxH.strokeRect(110, py, 200, pipeH);
+
+  // Particelle flusso
+  if (hydroRun) hydroOffset = (hydroOffset + parseFloat(I) * 0.9) % 30;
+  ctxH.fillStyle = '#fde047';
+  for (let x = 120 + hydroOffset; x < 305; x += 30) {
+    ctxH.beginPath(); ctxH.arc(x, 175, 4, 0, Math.PI*2); ctxH.fill();
+  }
+
+  // Indicatore Dislivello V
+  ctxH.strokeStyle = '#4ade80'; ctxH.setLineDash([4,3]);
+  ctxH.beginPath(); ctxH.moveTo(110, 189 - waterH); ctxH.lineTo(155, 189 - waterH); ctxH.stroke();
+  ctxH.beginPath(); ctxH.moveTo(155, 165); ctxH.lineTo(310, 165); ctxH.stroke();
+  ctxH.setLineDash([]);
+  drawArrow(ctxH, 155, 165, 155, 189 - waterH, '#4ade80');
+  ctxH.fillStyle = '#4ade80'; ctxH.textAlign = 'left';
+  ctxH.fillText('V = ' + V + ' V', 162, (165 + 189 - waterH)/2 + 4);
+
+  // Risultati calcolati
+  ctxH.fillStyle = '#f8fafc'; ctxH.font = 'bold 13px sans-serif'; ctxH.textAlign = 'center';
+  ctxH.fillText(`Corrente I = V / R = ${I} A   |   Potenza P = V · I = ${P} W`, 210, 230);
+
+  requestAnimationFrame(drawHydro);
+}
+drawHydro();
+
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
